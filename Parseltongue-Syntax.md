@@ -32,6 +32,7 @@ It looks complicated, but it's pretty simple: A clog has two basic components wr
   3. Formatters can be chained in a pipeline. The output of one formatter becomes the input of the next formatter in the pipeline.
 
 The entire clog works like this:
+
 1. First, take an initial object. In the example above, that is `$1`.
 2. If there are no formatters, call `.toString()` and replace the clog with the result.
 3. If there are formatters, pass the object to the first, along with the parameters listed. The result of that formatter becomes the input of the next, until all formatters have run. Then call `.toString()` and replace the clog with the result.
